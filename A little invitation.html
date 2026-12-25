@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little invitation</title>
+<meta name="claude:search" content="A silver and white date invitation card. Open it, accept or decline, then read an illustrated day itinerary while snow falls. An e-card for asking someone on a date.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b3038;--soft:#5d6572;--silver:#c3cad4;--plat:#e5e4e2;--card:rgba(255,255,255,.85);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#eef1f5,#c9d0da 45%,#e5e4e2 70%,#b9c1cd) fixed;color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;display:flex;justify-content:center;align-items:center;padding:24px 14px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{width:100%;max-width:520px}
+section{display:none;background:var(--card);border:1px solid #fff;outline:1px solid var(--silver);outline-offset:-10px;border-radius:6px;padding:40px 28px;text-align:center;box-shadow:0 20px 50px rgba(70,85,110,.22)}
+section.on{display:block;animation:open .8s ease both}
+@keyframes open{from{opacity:0;transform:perspective(900px) rotateY(-55deg)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:800;line-height:1.2;margin:0 0 12px}
+h1{font-size:2.3rem}h2{font-size:1.8rem}h3{font-size:1.25rem}
+button{font:600 1rem Montserrat,sans-serif;margin:8px 5px;padding:13px 26px;border-radius:40px;border:1px solid #8d97a6;background:#fff;color:var(--ink);cursor:pointer}
+button.main{background:linear-gradient(135deg,#f8f9fb,#c3cad4 55%,#eef0f3)}
+button:focus-visible{outline:3px solid #53627a;outline-offset:2px}
+.seal{font-size:4rem;line-height:1.3}
+.stop{border-top:1px solid var(--silver);padding:28px 0 8px;text-align:left}
+.stop svg{display:block;width:100%;height:110px;margin-bottom:14px;background:linear-gradient(#fff,#e3e7ed);border-radius:60px 60px 6px 6px;fill:none;stroke:#66738a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.time{font-weight:600;margin:0}.theme{color:var(--soft);margin:2px 0 8px}
+ul{padding-left:20px;margin:8px 0}
+.note{font-weight:600}
+h1,h2{background:linear-gradient(100deg,#343b47 30%,#aab4c3 48%,#343b47 66%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite}
+@keyframes foil{to{background-position:-250% 0}}
+h1{font:400 4.2rem/1.3 'Great Vibes',cursive}
+section{position:relative;border-radius:180px 180px 14px 14px;padding-top:64px;box-shadow:0 0 0 6px rgba(255,255,255,.45),0 0 0 7px #aab3c1,0 24px 60px rgba(70,85,110,.3)}
+#plan{border-radius:120px 120px 14px 14px}
+section::before{content:'✦  ✧  ✦';white-space:pre;position:absolute;top:24px;left:0;right:0;color:#8995a8}
+button{transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(70,85,110,.3)}
+.env{display:block;position:relative;width:250px;height:165px;margin:56px auto 22px;padding:0;border:0;border-radius:8px;background:linear-gradient(145deg,#fff,#cdd3dd);box-shadow:0 14px 28px rgba(70,85,110,.3);perspective:700px}
+.env i{position:absolute;display:block}
+.flap{inset:0 0 auto;height:95px;background:linear-gradient(#e9ecf1,#b7c0ce);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:2}
+.letter{left:20px;right:20px;top:18px;height:125px;background:#fff;border:1px solid #c3cad4;font:400 1.9rem/2.4 'Great Vibes',cursive;font-style:normal;transition:transform .8s .5s}
+.wax{left:101px;top:68px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa5b8);color:#fff;font:1.5rem/48px serif;font-style:normal;z-index:3;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open .letter{transform:translateY(-62px)}.env.open .wax{opacity:0}
+.spark{position:fixed;color:#fff;text-shadow:0 0 8px #7f8da6;pointer-events:none;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.1;transform:scale(.5)}}
+.stop{position:relative;border:0;margin-left:8px;padding:0 0 30px 26px;border-left:3px double #8d99ad}
+.stop::before{content:'';position:absolute;left:-10px;top:4px;width:11px;height:11px;border:3px solid #7d899e;border-radius:50%;background:#fff}
+.stop svg{height:130px;background:radial-gradient(circle at 80% 22%,#fff 0 14px,transparent 15px),linear-gradient(#cfd8e6,#fff);border:4px solid #fff;border-radius:90px 90px 10px 10px;box-shadow:0 6px 16px rgba(70,85,110,.22)}
+.stop circle,.stop rect,.stop ellipse{fill:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<section class="on" id="cover">
+  <h1>For Wani</h1>
+  <button class="env" id="env" aria-label="Open your card"><i class="letter">my dearest</i><i class="flap"></i><i class="wax">♥</i></button>
+  <p>Something’s waiting inside. Handle with care (and a little curiosity).</p>
+  <p class="note">Tap the envelope</p>
+</section>
+
+<section id="ask">
+  <h2>Will you go on a date with me tomorrow?</h2>
+  <p>Saturday, 26 December 2026<br>Departure at 11:00 AM</p>
+  <p>Mission: good food, pretty pictures, quality time &amp; investigating Wani’s merajuk tendencies.</p>
+  <button class="main" data-go="cheeky">Yes, I’d love to</button>
+  <button data-go="no">No, not this time</button>
+</section>
+
+<section id="no">
+  <div class="seal">😢</div>
+  <h2>It’s okay, thank you</h2>
+  <p>Thank you for reading my little card.</p>
+  <button data-go="ask">Go back to the question</button>
+</section>
+
+<section id="cheeky">
+  <div class="seal">❄️</div>
+  <h2>She said yes!</h2>
+  <p>Excellent choice, Your Majesty. I wasn’t nervous at all. (I was.)</p>
+  <p>Terms and conditions: merajuk is allowed, but only if it can be fixed with food.</p>
+  <p>Screenshot this and send it to me, so there’s no taking it back.</p>
+  <button class="main" data-go="plan">Show me the plan</button>
+</section>
+
+<section id="plan">
+  <h2>💐 Date Itinerary</h2>
+  <p>📅 Saturday, 26 December 2026<br>👫 Good food, pretty pictures, quality time &amp; investigating Wani’s merajuk tendencies.</p>
+
+  <div class="stop">
+    <svg viewBox="0 0 300 110" aria-hidden="true"><path d="M10 96H290M25 104H275M30 55h35M18 70h40"/><path fill="#e5e9f0" d="M80 85V35h110q45 8 55 50z"/><rect x="92" y="46" width="24" height="18" rx="3"/><rect x="124" y="46" width="24" height="18" rx="3"/><rect x="156" y="46" width="24" height="18" rx="3"/><path d="M192 46h16q14 6 20 18h-36zM80 73h160M130 35l12-14h16"/><circle cx="105" cy="87" r="8"/><circle cx="132" cy="87" r="8"/><circle cx="190" cy="87" r="8"/><circle cx="217" cy="87" r="8"/></svg>
+    <p class="time">🕚 11:00 AM</p><h3>All aboard: Departure by train 🚆</h3>
+    <ul><li>Head out from home.</li><li>Enjoy the train ride with good music and random conversations.</li></ul>
+  </div>
+
+  <div class="stop">
+    <svg viewBox="0 0 300 110" aria-hidden="true"><ellipse cx="150" cy="78" rx="75" ry="16"/><path d="M115 72q35-42 70 0M125 68q25-20 50 0M70 30v60M60 30v18q10 10 20 0V30M232 30q-18 25 0 35v25M140 30q-8-9 0-18M160 30q-8-9 0-18"/></svg>
+    <p class="time">🍝 12:00 PM – 1:15 PM</p><h3>Stop 1: Lunch at Café Etc.</h3>
+    <p class="theme">Good Food &amp; Heart-to-Heart Conversations ❤️<br>📍 Primary: Café Etc.<br>📍 Backup: Leaf &amp; Co.</p>
+    <ul><li>Enjoy a lovely luncheon.</li><li>Chitchat about life and everything in between.</li><li>Unfold the greatest mystery of our time: Why does Wani love to merajuk?</li><li>All findings shall remain strictly confidential.</li></ul>
+  </div>
+
+  <div class="stop">
+    <svg viewBox="0 0 300 110" aria-hidden="true"><rect x="100" y="35" width="100" height="60" rx="8"/><path d="M128 35l8-14h28l8 14M60 40v16M52 48h16M235 62v12M229 68h12"/><circle cx="150" cy="65" r="19"/><circle cx="185" cy="47" r="3"/></svg>
+    <p class="time">🛍️ 1:30 PM – 2:45 PM</p><h3>Stop 2: 118 Mall</h3>
+    <p class="theme">Exploring &amp; Photography 📸</p>
+    <ul><li>Explore the aesthetic surroundings for some lovely pictures.</li><li>Visit the thrift store inside BookXcess.</li><li>Head to Level 3 to discover local crafts.</li><li>Take cute pictures together.</li></ul>
+  </div>
+
+  <div class="stop">
+    <svg viewBox="0 0 300 110" aria-hidden="true"><path d="M65 95V45L150 12l85 33v50M55 95h190M90 95V68a15 15 0 0130 0v27M135 95V62a15 15 0 0130 0v33M180 95V68a15 15 0 0130 0v27"/><circle cx="150" cy="34" r="7"/></svg>
+    <p class="time">🎨 3:00 PM – 4:30 PM</p><h3>Stop 3: Muara Arts</h3>
+    <p class="theme">Arts, Culture &amp; Aesthetic Photography</p>
+    <ul><li>Explore local and Southeast Asian artworks.</li><li>Admire the beautiful 1920s architecture.</li><li>Visit the pavilion for its beautiful lighting.</li><li>Take more pictures for our growing collection.</li></ul>
+  </div>
+
+  <div class="stop">
+    <svg viewBox="0 0 300 110" aria-hidden="true"><path d="M10 70h280M120 70a30 30 0 0160 0M150 28V16M115 40l-9-8M185 40l9-8M40 85h60M130 84h40M200 90h60M80 98h50M45 70V48"/><circle cx="45" cy="36" r="15"/></svg>
+    <p class="time">🌳 5:00 PM – 6:15 PM</p><h3>Stop 4: Tasik Titiwangsa</h3>
+    <p class="theme">Evening Stroll &amp; Quality Time 🚲<br>Optional, subject to weather conditions and royal approval.</p>
+    <ul><li>Enjoy a relaxing evening stroll around the lake.</li><li>Go for a casual bicycle ride.</li><li>Appreciate the evening scenery and sunset.</li><li>Spend some peaceful time together.</li></ul>
+    <p class="note">Important: This activity shall only proceed upon approval from Her Majesty, Wani.</p>
+  </div>
+
+  <div class="stop">
+    <svg viewBox="0 0 300 110" aria-hidden="true"><path d="M120 50l10 50h40l10-50zM140 50l4 50M160 50l-4 50M40 30h55v35H40zM205 40h55v25h-55zM225 40v25"/><circle cx="132" cy="43" r="10"/><circle cx="150" cy="36" r="12"/><circle cx="169" cy="43" r="10"/></svg>
+    <p class="time">🎬 7:00 PM onwards</p><h3>Final Stop: Movie Night</h3>
+    <p class="theme">Your Pick, My Treat 🍿</p>
+    <ul><li>Movie selection is entirely up to Her Majesty.</li><li>Grab some popcorn and enjoy the show.</li><li>Head home afterwards with good memories and hopefully zero merajuk incidents.</li></ul>
+  </div>
+
+  <div class="stop" style="text-align:center">
+    <h3>💌 A Little Reminder</h3>
+    <p>The itinerary is flexible. There’s no need to rush because the most important part of the day is enjoying each other’s company.</p>
+    <p>P.S. Spontaneous detours, unexpected cravings and royal requests shall be entertained accordingly.</p>
+  </div>
+</section>
+</main>
+<script>
+const c=document.getElementById('snow'),x=c.getContext('2d');
+let flakes=[],run=false;
+function size(){c.width=innerWidth;c.height=innerHeight}
+addEventListener('resize',size);size();
+function fall(){
+  x.clearRect(0,0,c.width,c.height);
+  for(const f of flakes){
+    f.y+=f.s;f.x+=Math.sin((f.y+f.p)/40)*.5;
+    if(f.y>c.height){f.y=-8;f.x=Math.random()*c.width}
+    x.beginPath();x.arc(f.x,f.y,f.r,0,7);
+    x.fillStyle='rgba(255,255,255,.95)';x.fill();
+    x.strokeStyle='rgba(120,140,170,.55)';x.stroke();
+  }
+  requestAnimationFrame(fall);
+}
+function snow(){
+  if(run)return;run=true;
+  flakes=Array.from({length:110},()=>({x:Math.random()*c.width,y:Math.random()*c.height-c.height,r:1.5+Math.random()*3,s:.6+Math.random()*1.4,p:Math.random()*300}));
+  fall();
+}
+const env=document.getElementById('env');
+env.onclick=()=>{env.classList.add('open');setTimeout(()=>{document.getElementById('cover').classList.remove('on');document.getElementById('ask').classList.add('on')},1500)};
+for(let i=0;i<28;i++){const s=document.createElement('span');s.className='spark';s.textContent=i%3?'✦':'✧';s.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*96}%;font-size:${8+Math.random()*16}px;animation-delay:-${Math.random()*3}s`;document.body.appendChild(s)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.go;
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  scrollTo(0,0);
+  if(id==='cheeky')snow();
+});
+</script>
+</body>
+</html>
